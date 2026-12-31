@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#11162c">
+<link rel="preload" as="image" href="/ea126d1874dc79ac84b7fdb11b84c7e4.jpg">
 <meta name="description" content="Send a personal letter to a friend with a little New Year magic.">
 <title>Letter by Friend 💌 — A New Year Surprise</title>
 <style>
@@ -100,6 +101,40 @@
 @media(max-width:600px){
   #letterView.letter-view{padding:clamp(88px,19vw,115px) 11% 10%;width:100%}
 }
+
+/* Clean stationery layout: the uploaded image is the complete paper design */
+#letterView.letter-view{
+ display:none;position:relative;isolation:isolate;
+ width:min( min(92vw,690px), 690px);aspect-ratio:1/1;height:auto;min-height:0;
+ margin:22px auto 0;padding:0;box-sizing:border-box;overflow:hidden;
+ background:#eee2cf url('/ea126d1874dc79ac84b7fdb11b84c7e4.jpg') center/100% 100% no-repeat;
+ border:0;border-radius:0;clip-path:none;box-shadow:0 18px 48px #0003;
+ opacity:0;transform:translateY(12px);
+}
+#letterView.letter-view.show{display:block;animation:stationeryIn .42s ease-out forwards}
+@keyframes stationeryIn{to{opacity:1;transform:translateY(0)}}
+#letterView .letter-copy{
+ position:absolute;left:24%;right:8%;top:34%;bottom:17%;
+ display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;
+ color:#493a2c;text-align:left;
+}
+#letterView .letter-copy>div:first-child{font:700 clamp(8px,1.45vw,11px)/1.3 'DM Sans',sans-serif;letter-spacing:1.8px;color:#98634d;margin-bottom:9px}
+#letterView h3{font:600 clamp(17px,3.1vw,25px)/1.25 'Special Elite',Georgia,serif;color:#563d2b;margin:0 0 10px}
+#letterView .body{font:clamp(12px,2.15vw,16px)/1.55 'Special Elite',Georgia,serif;color:#493a2c;white-space:pre-wrap;overflow:auto;max-width:100%;width:100%;flex:1;min-height:0;scrollbar-width:thin}
+#letterView .sign{font:italic clamp(13px,2vw,17px)/1.35 Georgia,serif;color:#8e4036;margin-top:10px;white-space:pre-wrap}
+#letterView .letter-copy>div[style*="margin-top:24px"]{font-size:clamp(15px,2.4vw,20px)!important;margin-top:8px!important}
+#letterView .letter-actions{position:relative;z-index:2;display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-self:flex-start}
+#letterView .letter-actions .btn{font-size:10px;padding:9px 12px;border-radius:11px}
+#letterView:before,#letterView:after{display:none!important}
+@media(max-width:600px){
+ #letterView.letter-view{width:min(96vw,560px);margin-top:14px}
+ #letterView .letter-copy{left:24%;right:7%;top:34%;bottom:16%}
+ #letterView h3{font-size:clamp(15px,4vw,21px);margin-bottom:7px}
+ #letterView .body{font-size:clamp(11px,3vw,14px);line-height:1.45}
+ #letterView .sign{font-size:13px;margin-top:7px}
+ #letterView .letter-actions{gap:6px;margin-top:7px}
+ #letterView .letter-actions .btn{font-size:9px;padding:8px 9px}
+}
 </style>
 </head>
 <body>
@@ -128,8 +163,8 @@
 </form>
 <div class="result" id="result"><h3>Your letter is ready! 🥳</h3><p>Copy this link and send it to your friend. Their surprise is waiting!</p><div class="share-row"><input id="shareUrl" readonly aria-label="Shareable letter link"><button class="btn primary" id="copyBtn">COPY LINK</button></div><div class="share-row"><button class="btn secondary" id="nativeShare" style="flex:1">SHARE WITH…</button><button class="btn secondary" id="previewBtn" style="flex:1">PREVIEW LETTER</button></div></div>
 </div>
-<div class="envelope-stage" id="envelopeStage"><canvas id="letterDust"></canvas><p class="envelope-hint">A LITTLE SURPRISE IS WAITING FOR YOU · TAP THE SEAL</p><div class="envelope-wrap"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your New Year letter"><div class="env-back"></div><div class="paper">A letter for you ✦</div><div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div><div class="env-flap"></div><button class="seal" id="openSeal" aria-label="Break the wax seal">✦</button></div></div></div>
-<div class="letter-view" id="letterView"><div class="paper-rope" aria-hidden="true"><span class="rope-loop left"></span><span class="rope-loop right"></span><span class="rope-knot"></span><span class="rope-ring"></span></div><div class="dried-flower" aria-hidden="true">✿<br>✾<br>✿</div><div class="stamp">✉</div><div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#8e4036">A LITTLE NEW YEAR MAGIC</div><h3 id="viewTitle">Hey, friend!</h3><div class="body" id="viewBody"></div><div class="sign" id="viewSign"></div><div style="margin-top:24px;font-size:24px">🎆 🎊 🥳</div><div class="letter-actions"><button class="btn primary" id="replyBtn" type="button">REPLY TO THIS LETTER ↗</button><button class="btn secondary" id="homeBtn" type="button">GO TO HOME</button></div><div class="rose-mark">❀</div></div>
+<div class="envelope-stage" id="envelopeStage"><p class="envelope-hint">A LITTLE SURPRISE IS WAITING FOR YOU · TAP THE SEAL</p><div class="envelope-wrap"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your New Year letter"><div class="env-back"></div><div class="paper">A letter for you ✦</div><div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div><div class="env-flap"></div><button class="seal" id="openSeal" aria-label="Break the wax seal">✦</button></div></div></div>
+<div class="letter-view" id="letterView"><div class="letter-copy"><div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#8e4036">A LITTLE NEW YEAR MAGIC</div><h3 id="viewTitle">Hey, friend!</h3><div class="body" id="viewBody"></div><div class="sign" id="viewSign"></div><div style="margin-top:24px;font-size:24px">🎆 🎊 🥳</div><div class="letter-actions"><button class="btn primary" id="replyBtn" type="button">REPLY TO THIS LETTER ↗</button><button class="btn secondary" id="homeBtn" type="button">GO TO HOME</button></div></div></div>
 <div style="text-align:center"><a class="back-link" id="backLink" href="#make-letter" style="display:none">← Make your own letter</a></div>
 </section>
 </main>
@@ -167,29 +202,12 @@ document.getElementById('homeBtn').addEventListener('click',()=>{location.href=l
 document.getElementById('openSeal').addEventListener('click',openEnvelope);
 document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope()}});
 let envelopeOpened=false;
-function openEnvelope(){if(envelopeOpened)return;envelopeOpened=true;const env=document.getElementById('envelope');env.classList.add('open');showToast('A little New Year magic, just for you ✨');setTimeout(()=>{document.getElementById('letterView').classList.add('show');document.getElementById('letterView').scrollIntoView({behavior:'smooth',block:'center'});for(let i=0;i<5;i++)setTimeout(()=>launch(w*(.15+Math.random()*.7),h*.3),i*160)},1150)}
+async function openEnvelope(){if(envelopeOpened)return;envelopeOpened=true;const env=document.getElementById('envelope');env.classList.add('open');showToast('Opening your letter… 💌');const imageUrl='/ea126d1874dc79ac84b7fdb11b84c7e4.jpg';try{const img=new Image();img.src=imageUrl;if(img.decode)await img.decode();else await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject})}catch(error){showToast('Letter image could not load. Please refresh.');envelopeOpened=false;return}setTimeout(()=>{const view=document.getElementById('letterView');view.classList.add('show');view.scrollIntoView({behavior:'smooth',block:'center'});},420)}
 
 if(location.hash.startsWith('#letter=')){try{const data=decode(location.hash.slice(8));if(typeof data.friend==='string'&&typeof data.sender==='string'&&typeof data.message==='string'&&data.message.length<=1200&&data.friend.length<=45&&data.sender.length<=45)showLetter(data);else throw Error('Invalid letter')}catch{history.replaceState(null,'',location.pathname+location.search);showToast('That letter link seems broken. Make a fresh one!')}}
 </script>
 
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const canvas=document.getElementById('letterDust');
-if(canvas){
- const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(55,1,.1,100);
- camera.position.z=12;
- const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- const geo=new THREE.BufferGeometry(),count=110,positions=new Float32Array(count*3);
- for(let i=0;i<count;i++){positions[i*3]=(Math.random()-.5)*13;positions[i*3+1]=(Math.random()-.5)*8;positions[i*3+2]=(Math.random()-.5)*5}
- geo.setAttribute('position',new THREE.BufferAttribute(positions,3));
- const mat=new THREE.PointsMaterial({color:0xffd99a,size:.055,transparent:true,opacity:.65});
- const dust=new THREE.Points(geo,mat);scene.add(dust);
- function fit(){const r=canvas.getBoundingClientRect();renderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix()}
- fit();addEventListener('resize',fit);
- function tick(){dust.rotation.y+=.0008;dust.rotation.x=Math.sin(Date.now()*.0003)*.04;renderer.render(scene,camera);requestAnimationFrame(tick)}tick();
-}
-</script>
+
 
 </body>
 </html>
