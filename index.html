@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#11162c">
-<meta name="description" content="A little chaos, a lot of sparkle. Send your people a tiny New Year surprise.">
-<title>New Year, New Chaos ✨</title>
+<meta name="description" content="Send a personal letter to a friend with a little New Year magic.">
+<title>Letter by Friend 💌 — A New Year Surprise</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&family=Special+Elite&display=swap');
 :root{--bg:#11162c;--ink:#fffaf0;--muted:#b9bfd5;--pink:#ff83b8;--yellow:#ffe28a;--blue:#8edcff;--glass:rgba(255,255,255,.075);--line:rgba(255,255,255,.13)}
@@ -68,6 +68,10 @@
 .dried-flower{position:absolute;left:8px;top:92px;color:#9a8664;font-size:28px;line-height:1.2;opacity:.7;transform:rotate(-12deg);text-shadow:0 2px 2px #fff8}
 .letter-view .stamp{display:none}
 @media(max-width:600px){.letter-view{padding-top:100px;min-height:400px}.paper-rope{transform:translateX(-50%) scale(.8);transform-origin:top center}.dried-flower{left:2px;top:85px;font-size:20px}}
+
+.letter-actions{position:relative;z-index:2;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+.letter-actions .btn{font-size:12px;padding:12px 16px}
+@media(max-width:600px){.letter-actions{flex-direction:column}.letter-actions .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -97,7 +101,7 @@
 <div class="result" id="result"><h3>Your letter is ready! 🥳</h3><p>Copy this link and send it to your friend. Their surprise is waiting!</p><div class="share-row"><input id="shareUrl" readonly aria-label="Shareable letter link"><button class="btn primary" id="copyBtn">COPY LINK</button></div><div class="share-row"><button class="btn secondary" id="nativeShare" style="flex:1">SHARE WITH…</button><button class="btn secondary" id="previewBtn" style="flex:1">PREVIEW LETTER</button></div></div>
 </div>
 <div class="envelope-stage" id="envelopeStage"><canvas id="letterDust"></canvas><p class="envelope-hint">A LITTLE SURPRISE IS WAITING FOR YOU · TAP THE SEAL</p><div class="envelope-wrap"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your New Year letter"><div class="env-back"></div><div class="paper">A letter for you ✦</div><div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div><div class="env-flap"></div><button class="seal" id="openSeal" aria-label="Break the wax seal">✦</button></div></div></div>
-<div class="letter-view" id="letterView"><div class="paper-rope" aria-hidden="true"><span class="rope-loop left"></span><span class="rope-loop right"></span><span class="rope-knot"></span><span class="rope-ring"></span></div><div class="dried-flower" aria-hidden="true">✿<br>✾<br>✿</div><div class="stamp">✉</div><div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#8e4036">A LITTLE NEW YEAR MAGIC</div><h3 id="viewTitle">Hey, friend!</h3><div class="body" id="viewBody"></div><div class="sign" id="viewSign"></div><div style="margin-top:24px;font-size:24px">🎆 🎊 🥳</div><div class="rose-mark">❀</div></div>
+<div class="letter-view" id="letterView"><div class="paper-rope" aria-hidden="true"><span class="rope-loop left"></span><span class="rope-loop right"></span><span class="rope-knot"></span><span class="rope-ring"></span></div><div class="dried-flower" aria-hidden="true">✿<br>✾<br>✿</div><div class="stamp">✉</div><div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#8e4036">A LITTLE NEW YEAR MAGIC</div><h3 id="viewTitle">Hey, friend!</h3><div class="body" id="viewBody"></div><div class="sign" id="viewSign"></div><div style="margin-top:24px;font-size:24px">🎆 🎊 🥳</div><div class="letter-actions"><button class="btn primary" id="replyBtn" type="button">REPLY TO THIS LETTER ↗</button><button class="btn secondary" id="homeBtn" type="button">GO TO HOME</button></div><div class="rose-mark">❀</div></div>
 <div style="text-align:center"><a class="back-link" id="backLink" href="#make-letter" style="display:none">← Make your own letter</a></div>
 </section>
 </main>
@@ -119,12 +123,17 @@ canvas.addEventListener('pointerdown',e=>{launch(e.clientX,e.clientY);setTimeout
 const form=document.getElementById('letterForm'),result=document.getElementById('result'),urlInput=document.getElementById('shareUrl');
 function encode(obj){const bytes=new TextEncoder().encode(JSON.stringify(obj));let binary='';bytes.forEach(b=>binary+=String.fromCharCode(b));return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function decode(value){const base=value.replace(/-/g,'+').replace(/_/g,'/');const binary=atob(base);const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
-function showLetter(data){document.getElementById('creator').style.display='none';document.getElementById('envelopeStage').classList.add('show');const view=document.getElementById('letterView');view.classList.remove('show');document.getElementById('viewTitle').textContent='Dear '+data.friend+',';document.getElementById('viewBody').textContent=data.message;document.getElementById('viewSign').textContent='With warm wishes,\n'+data.sender;document.getElementById('backLink').style.display='inline-block';document.querySelector('.section-head').innerHTML='<div class="tag">SEALED WITH A LITTLE SPARKLE</div><h2>A letter just for you ✉️</h2><p>Tap the red seal to open your surprise.</p>';for(let i=0;i<3;i++)setTimeout(()=>launch(w*(.25+Math.random()*.5),h*.32),i*280)}
+let currentLetterData=null;
+function showLetter(data){currentLetterData=data;document.getElementById('home').style.display='none';document.getElementById('creator').style.display='none';document.getElementById('envelopeStage').classList.add('show');const view=document.getElementById('letterView');view.classList.remove('show');document.getElementById('viewTitle').textContent='Dear '+data.friend+',';document.getElementById('viewBody').textContent=data.message;document.getElementById('viewSign').textContent='With warm wishes,\n'+data.sender;document.getElementById('backLink').style.display='none';document.querySelector('.section-head').innerHTML='<div class="tag">SEALED WITH A LITTLE SPARKLE</div><h2>A letter just for you ✉️</h2><p>A little surprise was made especially for you.</p>';document.getElementById('envelopeStage').scrollIntoView({block:'start'});for(let i=0;i<3;i++)setTimeout(()=>launch(w*(.25+Math.random()*.5),h*.32),i*280)}
 function showToast(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2400)}
 form.addEventListener('submit',e=>{e.preventDefault();const data={friend:document.getElementById('friend').value.trim(),sender:document.getElementById('sender').value.trim(),message:document.getElementById('message').value.trim()};if(!data.friend||!data.sender||!data.message)return;const url=new URL(location.href);url.hash='letter='+encode(data);urlInput.value=url.toString();result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'nearest'})});
 document.getElementById('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(urlInput.value);showToast('Link copied! Go make someone smile 💌')}catch{urlInput.select();document.execCommand('copy');showToast('Link copied! 💌')}});
 document.getElementById('nativeShare').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'A New Year letter for you 💌',text:'Someone made a little New Year surprise for you!',url:urlInput.value})}catch(e){if(e.name!=='AbortError')showToast('Copy the link to share it 💌')}}else{document.getElementById('copyBtn').click()}});
 document.getElementById('previewBtn').addEventListener('click',()=>{const data={friend:document.getElementById('friend').value.trim(),sender:document.getElementById('sender').value.trim(),message:document.getElementById('message').value.trim()};if(data.friend&&data.sender&&data.message)showLetter(data);else showToast('Fill in your letter first ✍️')});
+
+
+document.getElementById('replyBtn').addEventListener('click',()=>{if(!currentLetterData)return;document.getElementById('letterView').classList.remove('show');document.getElementById('envelopeStage').classList.remove('show');document.getElementById('creator').style.display='block';document.getElementById('friend').value=currentLetterData.sender;document.getElementById('sender').value=currentLetterData.friend;document.getElementById('message').value='';document.querySelector('.section-head').innerHTML='<div class="tag">KEEP THE GOOD VIBES GOING</div><h2>Write a reply 💌</h2><p>Your reply will create a new private share link.</p>';document.getElementById('home').style.display='none';document.getElementById('creator').scrollIntoView({behavior:'smooth',block:'start'});document.getElementById('message').focus()});
+document.getElementById('homeBtn').addEventListener('click',()=>{location.href=location.origin+location.pathname});
 
 document.getElementById('openSeal').addEventListener('click',openEnvelope);
 document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope()}});
