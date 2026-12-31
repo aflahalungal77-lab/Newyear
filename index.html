@@ -55,6 +55,19 @@
 #letterDust{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);z-index:-1;pointer-events:none}
 @media(max-width:600px){.envelope-stage{min-height:325px}.envelope-wrap{height:250px}.envelope{height:220px}.paper{height:200px}.envelope.open .paper{transform:translateY(-140px)}.letter-view .body{font-size:15px}.seal{width:58px;height:58px}}
 
+
+/* Reference-inspired botanical torn stationery */
+.letter-view{margin-top:24px;min-height:440px;padding:clamp(90px,12vw,118px) clamp(28px,7vw,65px) 54px;background:radial-gradient(ellipse at 28% 20%,#f8f0df 0,#e9ddc7 65%,#d8c7a9 100%);border:0;border-radius:0;clip-path:polygon(2% 3%,8% 2%,13% 3%,19% 1%,25% 2%,33% 1%,41% 3%,49% 1%,57% 2%,65% 1%,73% 3%,81% 1%,89% 2%,98% 1%,99% 12%,98% 22%,100% 34%,98% 46%,100% 58%,98% 70%,99% 84%,97% 98%,88% 97%,79% 99%,69% 97%,59% 99%,49% 97%,39% 99%,29% 97%,19% 99%,9% 97%,2% 99%,1% 88%,2% 76%,0 64%,2% 52%,0 40%,2% 28%,1% 15%);box-shadow:0 24px 65px #0005}
+.letter-view:before{inset:10px;border:1px solid #ad987566}
+.letter-view:after{content:"";position:absolute;right:24px;bottom:20px;width:95px;height:150px;background:linear-gradient(75deg,transparent 48%,#8d775355 49%,transparent 51%),radial-gradient(ellipse at 50% 20%,#9b806055 0 10%,transparent 11%),radial-gradient(ellipse at 35% 32%,#9b806055 0 9%,transparent 10%),radial-gradient(ellipse at 65% 34%,#9b806055 0 9%,transparent 10%);opacity:.6;pointer-events:none}
+.paper-rope{position:absolute;z-index:3;top:5px;left:50%;width:300px;height:100px;transform:translateX(-50%);pointer-events:none}
+.rope-loop{position:absolute;top:8px;width:105px;height:48px;border:4px solid #806548;border-bottom-color:transparent;border-radius:60% 60% 40% 40%;filter:drop-shadow(1px 2px 1px #fff8)}
+.rope-loop.left{left:38px;transform:rotate(-22deg)}.rope-loop.right{right:38px;transform:rotate(22deg) scaleX(-1)}
+.rope-knot{position:absolute;top:39px;left:142px;width:18px;height:18px;border-radius:50%;background:repeating-linear-gradient(45deg,#79583b 0 2px,#ad8c62 2px 4px);box-shadow:0 1px 3px #49351f}
+.rope-ring{position:absolute;top:59px;left:139px;width:24px;height:24px;border:4px solid #a27b3c;border-radius:50%;box-shadow:0 1px 2px #5d4528}
+.dried-flower{position:absolute;left:8px;top:92px;color:#9a8664;font-size:28px;line-height:1.2;opacity:.7;transform:rotate(-12deg);text-shadow:0 2px 2px #fff8}
+.letter-view .stamp{display:none}
+@media(max-width:600px){.letter-view{padding-top:100px;min-height:400px}.paper-rope{transform:translateX(-50%) scale(.8);transform-origin:top center}.dried-flower{left:2px;top:85px;font-size:20px}}
 </style>
 </head>
 <body>
@@ -84,7 +97,7 @@
 <div class="result" id="result"><h3>Your letter is ready! 🥳</h3><p>Copy this link and send it to your friend. Their surprise is waiting!</p><div class="share-row"><input id="shareUrl" readonly aria-label="Shareable letter link"><button class="btn primary" id="copyBtn">COPY LINK</button></div><div class="share-row"><button class="btn secondary" id="nativeShare" style="flex:1">SHARE WITH…</button><button class="btn secondary" id="previewBtn" style="flex:1">PREVIEW LETTER</button></div></div>
 </div>
 <div class="envelope-stage" id="envelopeStage"><canvas id="letterDust"></canvas><p class="envelope-hint">A LITTLE SURPRISE IS WAITING FOR YOU · TAP THE SEAL</p><div class="envelope-wrap"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open your New Year letter"><div class="env-back"></div><div class="paper">A letter for you ✦</div><div class="env-left"></div><div class="env-right"></div><div class="env-bottom"></div><div class="env-flap"></div><button class="seal" id="openSeal" aria-label="Break the wax seal">✦</button></div></div></div>
-<div class="letter-view" id="letterView"><div class="stamp">✉</div><div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#8e4036">A LITTLE NEW YEAR MAGIC</div><h3 id="viewTitle">Hey, friend!</h3><div class="body" id="viewBody"></div><div class="sign" id="viewSign"></div><div style="margin-top:24px;font-size:24px">🎆 🎊 🥳</div><div class="rose-mark">❀</div></div>
+<div class="letter-view" id="letterView"><div class="paper-rope" aria-hidden="true"><span class="rope-loop left"></span><span class="rope-loop right"></span><span class="rope-knot"></span><span class="rope-ring"></span></div><div class="dried-flower" aria-hidden="true">✿<br>✾<br>✿</div><div class="stamp">✉</div><div style="font-size:11px;letter-spacing:2px;font-weight:800;color:#8e4036">A LITTLE NEW YEAR MAGIC</div><h3 id="viewTitle">Hey, friend!</h3><div class="body" id="viewBody"></div><div class="sign" id="viewSign"></div><div style="margin-top:24px;font-size:24px">🎆 🎊 🥳</div><div class="rose-mark">❀</div></div>
 <div style="text-align:center"><a class="back-link" id="backLink" href="#make-letter" style="display:none">← Make your own letter</a></div>
 </section>
 </main>
